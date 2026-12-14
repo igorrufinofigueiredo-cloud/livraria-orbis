@@ -44,7 +44,7 @@ $("nome-rodape").appendChild(tplNome.content.cloneNode(true));
 $("contagem-topo").textContent = LIVROS.length + " livros · 4 estantes";
 
 /* ---------- Abertura: traço da pena vira fenda ---------- */
-var reduz = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+var reduz = false;
 var abertura=$("abertura"), veu=$("veu"), cima=$("veu-cima"), baixo=$("veu-baixo"), vNome=$("veu-nome"), vFrase=$("veu-frase"), traco=$("veu-traco"), role=$("veu-role");
 function clamp(v){return v<0?0:v>1?1:v;}
 function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
