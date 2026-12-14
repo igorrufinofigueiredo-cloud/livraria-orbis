@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0A0A09" />
+<title>Livraria Orbis</title>
+<link rel="canonical" href="https://orbis.igassessoria.com.br/" />
+<link rel="icon" href="favicon.png" type="image/png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:site_name" content="Livraria Orbis" />
+<meta property="og:title" content="Livraria Orbis, os livros que Igor Rufino indica" />
+<meta property="og:description" content="Fé, filosofia, literatura e o mundo de hoje: os livros que eu indico, reunidos num lugar só." />
+<meta property="og:url" content="https://orbis.igassessoria.com.br/" />
+<meta property="og:image" content="https://orbis.igassessoria.com.br/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="description" content="Fé, filosofia, literatura e o mundo de hoje: os livros que Igor Rufino indica, reunidos num lugar só, com link direto para a Amazon." />
+<link rel="preload" href="fonts/pinyon-script-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/inter-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin />
+<style>
+@font-face{font-family:"Pinyon Script";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/pinyon-script-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:300;font-style:normal;font-display:swap;src:url(fonts/inter-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Archivo";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/archivo-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Archivo";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/archivo-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Archivo";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/archivo-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Archivo";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/archivo-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Archivo";font-weight:800;font-style:normal;font-display:swap;src:url(fonts/archivo-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-weight:600;font-style:italic;font-display:swap;src:url(fonts/playfair-display-latin-600-italic.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/playfair-display-latin-700-normal.woff2) format("woff2")}
+#nl-badge-frame{display:none!important}
+:root{
+  --preto:#0A0A09; --preto-2:#141413; --branco:#FFFFFF; --papel:#FFFFFF; --superficie:#F4F4F2;
+  --tinta:#111110; --tinta-2:#3D3D3A; --cinza:#6B6B68; --linha:#E3E1DB; --rosa:#D81B60;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--preto);color:var(--tinta);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:clip}
+a{color:inherit}
+button{font:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+
+/* ---------- Marca Orbis (mesmo desenho do HTML original) ---------- */
+.orbis{margin:0;font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.3;letter-spacing:0;white-space:nowrap}
+.orbis .tinteiro{font-family:"Pinyon Script",cursive;font-weight:400;font-size:2.2em;line-height:0;vertical-align:baseline;margin-right:.04em}
+.orbis .resto{font-family:"Inter","Helvetica Neue",Arial,sans-serif;font-weight:300;line-height:1}
+.orbis-i{position:relative;display:inline-block}
+.orbis-i .pena{position:absolute;left:50%;bottom:.74em;transform:translateX(-36%);height:.6em;width:auto;display:block;pointer-events:none}
+.no-escuro .pena{filter:invert(1)}
+
+/* ---------- Abertura + hero ---------- */
+.abertura{position:relative;height:380vh;height:380svh;background:var(--preto)}
+.palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--branco)}
+
+.hero{position:absolute;inset:0;color:var(--tinta);background:var(--branco);display:grid;grid-template-rows:auto 1fr}
+.topo{position:relative;z-index:3;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:19px 0 16px;border-bottom:1px solid rgba(17,17,16,.12)}
+.marca{display:inline-flex;align-items:baseline;gap:4px;text-decoration:none;line-height:1;color:inherit}
+.marca svg{width:21px;height:26px;flex:0 0 auto;position:relative;top:1.13px}
+.marca__orbis{font-family:"Inter","Helvetica Neue",Arial,sans-serif;font-weight:300;font-size:19px;line-height:1;letter-spacing:0;white-space:nowrap}
+.marca__orbis .pena{height:.62em}
+.marca__nome{font-family:"Archivo","Inter",sans-serif;font-size:11.8px;line-height:1;letter-spacing:.04em;text-transform:uppercase;font-weight:700;display:block}
+.passo{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--cinza)}
+
+.hero__corpo{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:40px;min-height:0}
+.foto{position:relative;height:100%;min-height:0;align-self:stretch;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 10%,#000 80%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 10%,#000 80%,transparent 100%);mask-composite:intersect}
+.foto__flutua{position:absolute;inset:0;animation:flutua 7s ease-in-out infinite;will-change:transform}
+@keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.foto img,.foto canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.foto canvas{touch-action:pan-y;cursor:crosshair;will-change:opacity}
+.foto__dica{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(17,17,16,.55);white-space:nowrap;pointer-events:none;transition:opacity .6s ease}
+.foto__dica.some{opacity:0}
+.hero__texto{padding:24px 0 48px;max-width:30rem}
+.hero__rotulo{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cinza);margin:0 0 22px;font-weight:600}
+.hero h1{font-family:"Inter","Helvetica Neue",Arial,sans-serif;font-weight:300;font-size:clamp(2.1rem,4.2vw,3.4rem);line-height:1.32;letter-spacing:-.01em;margin:0 0 22px}
+.hero h1 .pal{display:inline-block;white-space:nowrap}
+.hero h1 .ini{font-family:"Pinyon Script",cursive;font-weight:400;font-size:1.9em;line-height:0;margin-right:.03em}
+.js .hero .pal,.js .hero__rotulo,.js .hero h2,.js .hero .btn-claro{opacity:0;transform:translateY(.45em);filter:blur(8px)}
+.js .hero.anima .pal{animation:surge .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i) * 90ms + 120ms)}
+.js .hero.anima .hero__rotulo{animation:surge .8s ease forwards}
+.js .hero.anima h2{animation:surge .9s ease forwards;animation-delay:.95s}
+.js .hero.anima .btn-claro{animation:surge .9s ease forwards;animation-delay:1.15s}
+@keyframes surge{to{opacity:1;transform:none;filter:blur(0)}}
+.hero h2{font-family:"Archivo",sans-serif;font-weight:400;font-size:clamp(1rem,1.4vw,1.15rem);line-height:1.55;color:var(--tinta-2);margin:0 0 32px;max-width:34ch}
+.btn-claro{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:13px 22px;border-radius:999px;background:var(--tinta);color:var(--branco);text-decoration:none;font-weight:700;font-size:.95rem;border:0;cursor:pointer;transition:transform .2s ease}
+.btn-claro:hover{transform:translateY(-2px)}
+.btn-claro svg{width:16px;height:16px}
+
+/* Véu: tela fechada com o nome; o traço da pena vira fenda e abre */
+.veu{position:absolute;inset:0;z-index:5;pointer-events:none}
+.veu__metade{position:absolute;left:0;right:0;height:50%;background:var(--preto);will-change:transform}
+.veu__cima{top:0}
+.veu__baixo{bottom:0}
+.veu__metade{overflow:hidden}
+.veu__foto{position:absolute;left:0;right:0;height:200%;background:var(--preto) url("img/fundo-abertura.jpg") center 30%/cover no-repeat;opacity:.18}
+.veu__cima .veu__foto{top:0}
+.veu__baixo .veu__foto{bottom:0}
+.veu__metade::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 50% 100%,transparent 0,rgba(10,10,9,.55) 100%)}
+.veu__baixo::after{background:radial-gradient(ellipse 60% 70% at 50% 0%,transparent 0,rgba(10,10,9,.55) 100%)}
+.veu__nome{position:absolute;left:0;right:0;top:50%;transform:translateY(-100%);display:flex;flex-direction:column;align-items:center;color:var(--branco);padding-bottom:28px;will-change:opacity,transform}
+.veu__nome .orbis{font-size:clamp(30px,6.4vw,64px)}
+.veu__autor{position:absolute;top:24px;left:max(20px,calc((100vw - 1160px)/2 + 20px));margin:0;font-family:"Inter","Helvetica Neue",Arial,sans-serif;font-weight:400;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.6);will-change:opacity}
+.veu__frase{position:absolute;left:0;right:0;top:calc(50% + 30px);text-align:center;color:rgba(255,255,255,.66);font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(1rem,1.8vw,1.25rem);margin:0;padding:0 20px;will-change:opacity}
+.veu__traco{position:absolute;left:0;right:0;top:50%;height:1px;margin-top:-.5px;background:var(--branco);transform:scaleX(0);transform-origin:50% 50%;will-change:transform,opacity}
+.veu__role{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);color:rgba(255,255,255,.5);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px}
+.veu__role i{display:block;width:1px;height:34px;background:linear-gradient(rgba(255,255,255,.6),transparent);animation:desce 2.2s ease-in-out infinite;transform-origin:top}
+@keyframes desce{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+
+/* ---------- Faixas de papel velho (textura gerada) ---------- */
+.faixas{position:relative;height:210px;background:linear-gradient(var(--branco) 50%,var(--preto) 50%);overflow:hidden}
+.papel{position:absolute;left:-15%;width:130%;top:50%;height:60px;margin-top:-30px}
+.papel--a{transform:rotate(-3deg);z-index:1}
+.papel--b{transform:rotate(2.6deg);z-index:2}
+.papel__sombra{position:absolute;left:1%;right:1%;top:10px;height:92%;background:rgba(17,17,16,.32);filter:blur(11px)}
+.papel--a .papel__sombra{top:7px;opacity:.75}
+.papel__fita{position:relative;height:100%;overflow:hidden;background:url("img/faixa-papel.webp") repeat-x 0 0/auto 100%;display:flex;align-items:center}
+.papel--a .papel__fita{background-position:-420px 0;filter:brightness(.95)}
+.papel__trilho{display:flex;align-items:center;flex:none;white-space:nowrap;will-change:transform;animation:corre 240s linear infinite}
+.papel--a .papel__trilho{animation-direction:reverse;animation-duration:280s}
+@keyframes corre{to{transform:translateX(-50%)}}
+.papel__frase{font-family:"Pinyon Script",cursive;font-size:1.75rem;line-height:1;color:#1d1b19;opacity:.84;padding:6px 30px 0;mix-blend-mode:multiply}
+.papel__pena{height:22px;width:auto;flex:none;opacity:.55;mix-blend-mode:multiply}
+@media (max-width:760px){.faixas{height:170px}.papel{height:46px;margin-top:-23px;left:-30%;width:160%}.papel--a{transform:rotate(-5deg)}.papel--b{transform:rotate(4.5deg)}.papel__frase{font-size:1.45rem;padding:5px 22px 0}}
+
+/* ---------- Aba preta: por que ler ---------- */
+.leitura{background:var(--preto);color:var(--branco);padding:40px 0 110px;position:relative}
+.leitura__grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:56px}
+.leitura__rotulo{margin:0 0 14px;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.leitura__titulo{margin:0;font-family:"Pinyon Script",cursive;font-weight:400;font-size:clamp(3rem,6vw,4.6rem);line-height:1.12}
+.leitura__texto p{margin:0 0 16px;font-size:1.06rem;line-height:1.65;color:rgba(255,255,255,.78);max-width:46ch}
+.leitura__chamada{display:inline-flex;align-items:center;gap:12px;font-family:"Pinyon Script",cursive;font-size:clamp(1.9rem,3.4vw,2.6rem);line-height:1.2;color:var(--branco);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:6px}
+.leitura__chamada svg{width:22px;height:22px;transform:rotate(90deg);flex:none}
+.leitura__chamada:hover{border-color:var(--branco)}
+@media (max-width:760px){.leitura{padding:28px 0 80px}.leitura__grade{grid-template-columns:1fr;gap:18px;margin-bottom:44px}}
+
+/* ---------- Parte clara: estantes e livros ---------- */
+.claro{background:var(--papel);position:relative;z-index:2;clip-path:inset(0)}
+.claro::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(circle at 12% 18%,rgba(17,17,16,.07) 0,transparent 32%),radial-gradient(circle at 88% 72%,rgba(17,17,16,.06) 0,transparent 34%),linear-gradient(to right,rgba(17,17,16,.09) 1px,transparent 1px),linear-gradient(to bottom,rgba(17,17,16,.09) 1px,transparent 1px);background-size:100% 100%,100% 100%,24px 24px,24px 24px}
+.secao{padding:88px 0 150px}
+.titulo-secao{font-family:"Pinyon Script",cursive;font-weight:400;font-size:clamp(3rem,6vw,4.4rem);line-height:1.15;letter-spacing:0;margin:0 0 14px;padding-left:.03em}
+.sub-secao{margin:0 0 32px;color:var(--tinta-2);max-width:52ch;font-size:1.02rem}
+
+.busca{position:relative;max-width:560px;margin:0 0 64px}
+.busca svg{z-index:1;position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--cinza);pointer-events:none}
+.busca input{width:100%;min-height:52px;padding:12px 46px 12px 46px;border:1px solid var(--linha);border-radius:14px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--tinta);font:inherit;font-size:1rem;box-shadow:0 1px 2px rgba(17,17,16,.04),0 10px 30px -20px rgba(17,17,16,.3)}
+.busca input::placeholder{color:var(--cinza)}
+.busca input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.busca .limpar{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:10px;background:transparent;color:var(--cinza);font-size:1.2rem;cursor:pointer;display:none;align-items:center;justify-content:center}
+.busca .limpar.on{display:flex}
+.busca .limpar:hover{color:var(--tinta);background:var(--superficie)}
+
+.cabeca-card{border-radius:28px;background:rgba(255,255,255,.56);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(17,17,16,.03),0 0 0 .5px rgba(17,17,16,.09),0 2px 6px rgba(17,17,16,.04),0 18px 44px -16px rgba(17,17,16,.22);padding:34px 34px 36px;margin:0 0 56px;animation:boia 7s ease-in-out infinite;animation-delay:-2s}
+.cabeca-card .busca{margin:0}
+.cabeca-card .sub-secao{margin-bottom:26px}
+.estantes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.estante-card{position:relative;width:100%;height:100%;animation:boia 6s ease-in-out infinite;animation-delay:var(--d,0s);text-align:left;border-radius:28px;background:rgba(255,255,255,.56);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(17,17,16,.03),0 0 0 .5px rgba(17,17,16,.09),0 2px 6px rgba(17,17,16,.04),0 18px 44px -16px rgba(17,17,16,.22);padding:30px 30px 26px;cursor:pointer;color:var(--tinta);display:flex;flex-direction:column;min-height:270px;overflow:hidden;transition:box-shadow .35s ease,border-color .2s ease}
+.estante-slot{will-change:transform;display:flex}
+@keyframes boia{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.estante-card:hover{border-color:var(--cinza);box-shadow:0 1px 2px rgba(17,17,16,.05),0 26px 50px -24px rgba(17,17,16,.42)}
+.estante-card__topo{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px}
+.estante-card__num{font-family:"Archivo",sans-serif;font-weight:600;color:var(--cinza);font-size:.9rem}
+.estante-card__qtd{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cinza)}
+.estante-card h3{font-family:"Pinyon Script",cursive;font-weight:400;font-size:clamp(2.8rem,4.6vw,3.8rem);line-height:1.1;margin:-.1em 0 12px;letter-spacing:0;padding-left:.04em}
+.estante-card ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--tinta-2);font-size:.9rem}
+.estante-card li::after{content:"";}
+.estante-card__entrar{margin-top:auto;padding-top:22px;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem}
+.estante-card__entrar svg{width:16px;height:16px;transition:transform .3s ease}
+.estante-card:hover .estante-card__entrar svg{transform:translateX(4px)}
+
+/* Vista da estante */
+.barra{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--linha)}
+.barra .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.voltar{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px 8px 10px;border:1px solid var(--linha);border-radius:999px;background:var(--branco);color:var(--tinta);font-weight:600;font-size:.9rem;cursor:pointer}
+.voltar:hover{border-color:var(--cinza)}
+.voltar svg{width:16px;height:16px}
+.barra .marca{color:var(--tinta)}
+.estante-topo{padding:48px 0 8px}
+.estante-topo .rotulo{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cinza);margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 18px}
+.chip{min-height:44px;padding:10px 16px;border:1px solid var(--linha);border-radius:999px;background:var(--branco);color:var(--tinta-2);font-size:.9rem;font-weight:600;cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease}
+.chip .n{font-weight:500;color:var(--cinza);margin-left:5px;font-size:.8rem}
+.chip:hover{border-color:var(--cinza)}
+.chip[aria-pressed="true"]{background:var(--tinta);color:var(--branco);border-color:var(--tinta)}
+.chip[aria-pressed="true"] .n{color:inherit;opacity:.65}
+.linha-resultado{font-size:.88rem;color:var(--cinza);margin:6px 2px 16px;font-weight:500}
+.linha-resultado strong{color:var(--tinta)}
+.estante-busca{margin:0;max-width:none}
+
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:12px}
+.card{border-radius:26px;background:rgba(255,255,255,.56);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(17,17,16,.03),0 0 0 .5px rgba(17,17,16,.09),0 2px 6px rgba(17,17,16,.04),0 18px 44px -16px rgba(17,17,16,.22);will-change:transform;overflow:hidden;display:flex;flex-direction:column}
+.card.viva{animation:boia 6.5s ease-in-out infinite;animation-delay:var(--d,0s)}
+.capa{position:relative;height:260px;flex:none;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(255,255,255,.3);border-bottom:1px solid rgba(17,17,16,.06)}
+.capa img{width:100%;height:100%;object-fit:contain;display:block}
+.capa-texto{width:150px;height:220px;border-radius:3px 8px 8px 3px;background:var(--tinta);color:var(--branco);display:flex;flex-direction:column;justify-content:space-between;padding:22px 16px 18px 20px;box-shadow:inset 6px 0 0 rgba(255,255,255,.08),0 16px 26px -14px rgba(17,17,16,.6);text-align:left}
+.capa-texto p{margin:0}
+.capa-texto .ct-t{font-family:"Archivo",sans-serif;font-weight:700;font-size:1rem;letter-spacing:-.01em;line-height:1.2;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.capa-texto .ct-a{font-size:.64rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.62);line-height:1.35}
+.selo{position:absolute;top:12px;right:12px;background:var(--tinta);color:var(--branco);font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px;line-height:1}
+.card-corpo{padding:20px;display:flex;flex-direction:column;flex:1}
+.card-cima{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}
+.card-cima .sub{font-size:.7rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--cinza)}
+.card-cima .num{font-weight:600;font-style:italic;font-size:.88rem;color:var(--cinza);white-space:nowrap}
+.card h4{font-weight:700;font-size:1.28rem;line-height:1.2;letter-spacing:-.015em;margin:0 0 6px;overflow-wrap:anywhere}
+.autor{font-weight:600;font-size:.95rem;margin:0 0 4px}
+.edicao{color:var(--cinza);font-size:.86rem;margin:0 0 12px}
+.frase{margin:0;color:var(--tinta-2);font-size:.95rem;line-height:1.55}
+.frase .hl{color:var(--rosa);font-weight:700}
+.card .espaco{flex:1}
+.comprar{margin-top:18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 18px;border-radius:12px;background:var(--tinta);color:var(--branco);font-weight:700;font-size:.93rem;text-decoration:none;align-self:flex-start;transition:background .15s ease}
+.comprar:hover{background:#2A2A28}
+.comprar svg{width:15px;height:15px;flex:none}
+.edicoes{margin-top:18px}
+.edicoes p{margin:0 0 8px;font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--cinza)}
+.edicoes div{display:flex;flex-wrap:wrap;gap:6px}
+.edicoes a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 13px;border-radius:10px;border:1px solid var(--tinta);color:var(--tinta);text-decoration:none;font-weight:700;font-size:.84rem;transition:background .15s ease,color .15s ease}
+.edicoes a:first-child,.edicoes a:hover{background:var(--tinta);color:var(--branco)}
+.edicoes a svg{width:13px;height:13px}
+.vazio{display:none;border:1px dashed var(--linha);border-radius:20px;padding:36px 24px;text-align:center;color:var(--tinta-2);background:var(--branco)}
+.vazio.on{display:block}
+.vazio p{margin:0 0 14px}
+.vazio button{min-height:44px;padding:10px 18px;border:1px solid var(--linha);border-radius:12px;background:var(--branco);cursor:pointer;font-weight:600}
+[hidden]{display:none!important}
+
+/* ---------- Rodapé ---------- */
+.rodape{background:var(--preto);color:var(--branco);position:relative;z-index:2}
+.rodape .wrap{padding-top:56px;padding-bottom:40px;display:flex;flex-direction:column;gap:22px}
+.rodape .orbis{font-size:30px}
+.rodape__frase{margin:0;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;font-size:1.1rem;color:rgba(255,255,255,.8)}
+.rodape__aviso{margin:0;font-size:.8rem;color:rgba(255,255,255,.5);max-width:60ch}
+.rodape__base{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.12);padding-top:22px}
+.credito{display:inline-flex;align-items:baseline;margin:0;color:#c4c4cc;font-family:"Archivo",sans-serif;font-weight:700;font-size:.85rem;line-height:1;white-space:nowrap}
+.credito__marca{display:inline-flex;align-items:baseline;color:#fff;text-decoration:none;transition:opacity .2s ease}
+.credito__marca:hover,.credito__marca:focus-visible{opacity:.72}
+.credito__logo{width:18px;height:22.3px;flex:0 0 auto;margin:0 2.4px 0 3.1px;position:relative;top:1.4px}
+.rodape__ano{font-size:.8rem;color:rgba(255,255,255,.45)}
+
+@media (max-width:980px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  .hero__corpo{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:0}
+  .foto{order:0}
+  .foto::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(rgba(255,255,255,0),var(--branco));pointer-events:none}
+  .hero__texto{order:1;padding:0 0 34px;position:relative;z-index:2;margin-top:-70px}
+  .hero__rotulo{margin-bottom:12px}
+  .hero h1{margin-bottom:12px}
+  .hero h2{margin-bottom:22px}
+  .foto__dica{bottom:auto;top:26px}
+  .estantes{grid-template-columns:1fr}
+  .estante-card{min-height:0;padding:24px 22px 22px}
+  .cabeca-card{padding:26px 22px 24px;margin-bottom:40px}
+  .secao{padding:64px 0 120px}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .grade{grid-template-columns:1fr;gap:12px}
+  .comprar{align-self:stretch}
+  .passo{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .papel__trilho{animation:none}
+  .cabeca-card{animation:none}
+  .estante-card{animation:none}
+  .js .hero .pal,.js .hero__rotulo,.js .hero h2,.js .hero .btn-claro{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}
+  .abertura{height:auto}
+  .palco{position:relative;height:100vh;height:100svh}
+  .veu{display:none}
+  .foto__flutua,.veu__role i{animation:none}
+  .card.viva{animation:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo-ig" viewBox="0 0 278 345"><g transform="translate(0,345) scale(0.1,-0.1)" fill="currentColor"><path d="M805 3285 c54 -153 69 -409 31 -544 -9 -35 -21 -98 -26 -140 -5 -42 -19 -98 -31 -126 l-22 -50 -7 51 c-9 62 -29 124 -40 124 -4 0 -11 -18 -15 -39 -14 -82 -133 -249 -297 -416 -104 -106 -132 -158 -149 -277 -18 -128 -17 -129 98 -56 354 226 498 352 575 503 12 22 23 35 25 28 6 -17 -44 -110 -96 -178 -75 -99 -176 -190 -376 -340 -199 -149 -276 -221 -302 -283 -24 -56 -21 -147 7 -207 l24 -50 6 80 c13 153 73 208 281 260 150 37 284 104 407 203 44 36 51 56 10 30 -28 -18 -127 -52 -134 -46 -2 3 19 21 48 40 176 117 326 307 393 499 17 47 15 46 -29 -14 -28 -39 -125 -121 -133 -113 -2 2 7 26 20 53 152 298 70 668 -211 961 -35 37 -60 58 -57 47z M350 790 l0 -640 115 0 115 0 0 640 0 640 -115 0 -115 0 0 -640z M1545 1423 c-224 -26 -369 -65 -506 -134 -332 -167 -461 -432 -336 -693 197 -412 1028 -580 1557 -316 250 125 370 313 370 581 l0 49 -425 0 -425 0 0 -115 0 -115 290 0 c160 0 290 -3 290 -7 0 -53 -159 -177 -290 -226 -453 -169 -1150 23 -1177 323 -34 376 894 569 1384 289 63 -36 55 -40 129 66 l59 87 -25 20 c-151 125 -617 225 -895 191z"/></g></symbol>
+  <symbol id="seta" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="direita" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<template id="tpl-nome"><p class="orbis no-escuro" aria-label="Livraria Orbis"><span class="tinteiro">L</span><span class="resto">ivraria Orb<span class="orbis-i">&#305;<img class="pena" src="img/pena.png" alt="" width="160" height="267" /></span>s</span></p></template>
+
+<main>
+  <section class="abertura" id="abertura" aria-label="Livraria Orbis">
+    <div class="palco">
+      <div class="hero" id="hero">
+        <div class="wrap" style="width:100%">
+          <header class="topo">
+            <a class="marca" href="#abertura" aria-label="Livraria Orbis">
+              <span class="marca__orbis" data-orbis>Orbis</span>
+            </a>
+            <span class="passo" id="contagem-topo"></span>
+          </header>
+        </div>
+        <div class="wrap hero__corpo" style="width:100%">
+          <div class="foto" id="foto">
+            <div class="foto__flutua">
+              <img src="img/livros.jpg" alt="Desenho a lápis de livros antigos empilhados, com óculos, pena e caneta-tinteiro" width="736" height="1075" />
+              <canvas id="vidro" aria-hidden="true"></canvas>
+            </div>
+            <span class="foto__dica" id="dica">Passe o dedo no vidro</span>
+          </div>
+          <div class="hero__texto">
+            <p class="hero__rotulo">Livraria Orbis</p>
+            <h1 aria-label="Os livros que eu indico, reunidos num lugar só."><span class="pal" style="--i:0"><span class="ini">O</span>s</span> <span class="pal" style="--i:1">livros</span> <span class="pal" style="--i:2">que</span> <span class="pal" style="--i:3">eu</span> <span class="pal" style="--i:4">indico,</span> <span class="pal" style="--i:5">reunidos</span> <span class="pal" style="--i:6">num</span> <span class="pal" style="--i:7">lugar</span> <span class="pal" style="--i:8">só.</span></h1>
+            <h2>Escolha uma estante, encontre o livro e abra direto na Amazon.</h2>
+            <a class="btn-claro" href="#t-leitura">Escolher estante <svg aria-hidden="true"><use href="#direita"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="veu" id="veu" aria-hidden="true">
+        <div class="veu__metade veu__cima" id="veu-cima"><div class="veu__foto"></div></div>
+        <div class="veu__metade veu__baixo" id="veu-baixo"><div class="veu__foto"></div></div>
+        <div class="veu__nome" id="veu-nome"></div>
+        <p class="veu__autor" id="veu-autor">Igor Rufino</p>
+        <p class="veu__frase" id="veu-frase">Um homem se faz do que lê.</p>
+        <div class="veu__traco" id="veu-traco"></div>
+        <div class="veu__role" id="veu-role">Role<i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="claro">
+    <div class="faixas" aria-hidden="true">
+      <div class="papel papel--a"><div class="papel__sombra"></div><div class="papel__fita"><div class="papel__trilho" data-ordem="1"></div></div></div>
+      <div class="papel papel--b"><div class="papel__sombra"></div><div class="papel__fita"><div class="papel__trilho" data-ordem="0"></div></div></div>
+    </div>
+    <section class="leitura" aria-labelledby="t-leitura">
+      <div class="wrap leitura__grade">
+        <div>
+          <p class="leitura__rotulo">Antes de escolher</p>
+          <h2 class="leitura__titulo" id="t-leitura">Quem lê não vive uma vida só.</h2>
+        </div>
+        <div class="leitura__texto">
+          <p>A tela entrega pressa. O livro pede tempo, e é nesse tempo que a cabeça se organiza, as palavras chegam e o juízo amadurece.</p>
+          <p>Santos, filósofos e grandes romancistas já pensaram sobre quase tudo o que você vai enfrentar. Ler é sentar à mesa com eles.</p>
+        </div>
+      </div>
+      <div class="wrap">
+        <a class="leitura__chamada" href="#t-estantes">Agora escolha a sua estante, logo abaixo <svg aria-hidden="true"><use href="#direita"/></svg></a>
+      </div>
+    </section>
+    <section class="secao" id="estantes" aria-labelledby="t-estantes">
+      <div class="wrap">
+        <div class="cabeca-card">
+        <h2 class="titulo-secao" id="t-estantes">Escolha uma estante</h2>
+        <p class="sub-secao">Quatro estantes, cada uma dividida por assunto. Se já sabe o que procura, busque pelo título, autor ou editora.</p>
+        <div class="busca">
+          <svg aria-hidden="true"><use href="#lupa"/></svg>
+          <label class="sr" for="busca-geral">Buscar em todas as estantes</label>
+          <input id="busca-geral" type="search" placeholder="Buscar em todas as estantes" autocomplete="off" />
+        </div>
+        </div>
+        <div class="estantes" id="lista-estantes"></div>
+      </div>
+    </section>
+
+    <section id="estante" hidden aria-labelledby="t-estante">
+      <div class="barra">
+        <div class="wrap">
+          <button class="voltar" type="button" id="voltar"><svg aria-hidden="true" style="transform:scaleX(-1)"><use href="#direita"/></svg>Estantes</button>
+          <span class="marca" aria-hidden="true"><span class="marca__orbis" data-orbis>Orbis</span></span>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="estante-topo">
+          <p class="rotulo" id="estante-rotulo">Estante</p>
+          <h2 class="titulo-secao" id="t-estante"></h2>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="Assuntos"></div>
+        <div class="busca estante-busca">
+          <svg aria-hidden="true"><use href="#lupa"/></svg>
+          <label class="sr" for="busca-estante">Buscar nesta estante</label>
+          <input id="busca-estante" type="search" placeholder="Buscar por título, autor ou editora" autocomplete="off" />
+          <button class="limpar" type="button" id="limpar" aria-label="Limpar busca">×</button>
+        </div>
+        <p class="linha-resultado" id="resultado" aria-live="polite"></p>
+        <div class="grade" id="grade"></div>
+        <div class="vazio" id="vazio"><p>Nenhum livro encontrado com essa busca.</p><button type="button" id="vazio-limpar">Limpar busca</button></div>
+        <div style="height:110px"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div id="nome-rodape"></div>
+    <p class="rodape__frase">Um homem se faz do que lê.</p>
+    <p class="rodape__aviso">Os links desta página levam à Amazon. Como associado da Amazon, recebo uma comissão pelas compras qualificadas, sem custo a mais para você.</p>
+    <div class="rodape__base">
+      <p class="credito">
+        <span class="credito__rotulo">Desenvolvido por</span>
+        <a class="credito__marca" href="https://www.instagram.com/ig__assessoria" target="_blank" rel="noopener" aria-label="IG Assessoria no Instagram">
+          <svg class="credito__logo" aria-hidden="true" focusable="false" viewBox="0 0 278 345"><use href="#logo-ig"/></svg><span>assessoria</span>
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
