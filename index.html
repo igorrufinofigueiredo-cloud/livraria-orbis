@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#0A0A09" />
@@ -263,17 +263,6 @@ button{font:inherit}
   .comprar{align-self:stretch}
   .passo{display:none}
 }
-@media (prefers-reduced-motion:reduce){
-  .papel__trilho{animation:none}
-  .cabeca-card{animation:none}
-  .estante-card{animation:none}
-  .js .hero .pal,.js .hero__rotulo,.js .hero h2,.js .hero .btn-claro{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}
-  .abertura{height:auto}
-  .palco{position:relative;height:100vh;height:100svh}
-  .veu{display:none}
-  .foto__flutua,.veu__role i{animation:none}
-  .card.viva{animation:none}
-}
 </style>
 </head>
 <body>
@@ -406,6 +395,6 @@ button{font:inherit}
   </div>
 </footer>
 
-<script src="js/app.js"></script>
+<script src="js/app.js?v=2"></script>
 </body>
 </html>
