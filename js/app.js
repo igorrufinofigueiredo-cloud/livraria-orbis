@@ -15,7 +15,26 @@ var DESTAQUES = {fe:[], filosofia:[], literatura:[], mundo:[]};
 
 /* Link travado: só sai botão para link da Amazon Brasil com a tag da conta. */
 var LINK_OK = /^https:\/\/www\.amazon\.com\.br\/dp\/[A-Z0-9]{10}\?tag=550dc0-20$/;
-var REL = "noopener noreferrer sponsored nofollow";
+var REL = "noopener sponsored nofollow";   /* sem noreferrer: a Amazon exige saber de que site veio o clique */
+
+/* Tudo que vira HTML passa por esta única porta (Trusted Types). Código estranho que tente escrever na página é barrado pelo navegador. */
+var PORTA = window.trustedTypes && window.trustedTypes.createPolicy ? window.trustedTypes.createPolicy("orbis",{createHTML:function(s){return s;}}) : null;
+function poe(el,s){ el.innerHTML = PORTA ? PORTA.createHTML(s) : s; }
+
+/* Trava dos links: guarda o endereço certo de cada botão da Amazon e confere de novo na hora do toque. */
+var CERTO = new WeakMap();
+function trava(raiz){
+  raiz.querySelectorAll("a").forEach(function(a){ var u=a.getAttribute("href"); if(LINK_OK.test(u)) CERTO.set(a,u); else a.remove(); });
+}
+["pointerdown","click","auxclick","contextmenu"].forEach(function(tipo){
+  document.addEventListener(tipo,function(ev){
+    var a = ev.target && ev.target.closest ? ev.target.closest("#grade a") : null; if(!a) return;
+    var u = CERTO.get(a);
+    if(!u){ ev.preventDefault(); ev.stopImmediatePropagation(); return; }
+    if(a.getAttribute("href")!==u) a.setAttribute("href",u);
+    a.setAttribute("target","_blank"); a.setAttribute("rel",REL); a.setAttribute("referrerpolicy","origin");
+  },true);
+});
 
 function norm(s){return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
@@ -25,19 +44,30 @@ function $(id){return document.getElementById(id);}
 LIVROS.forEach(function(b){
   b.hay = norm([b.t,b.a,b.e,b.c,b.s,b.p.replace(/\*/g,""),(b.o||[]).map(function(o){return o[0];}).join(" "),b.k?"kindle ebook":""].join(" "));
 });
+LIVROS.forEach(function(b){ if(b.o) b.o.forEach(Object.freeze); Object.freeze(b.o||b); Object.freeze(b); });
 Object.freeze(LIVROS);
 
 /* Nome Orbis */
 var penaSrc = document.querySelector("#tpl-nome").content.querySelector(".pena").getAttribute("src");
-document.querySelectorAll("[data-orbis]").forEach(function(el){ el.innerHTML='Orb<span class="orbis-i">&#305;<img class="pena" src="'+penaSrc+'" alt="" width="160" height="267" /></span>s'; el.setAttribute("aria-label","Orbis"); });
+document.querySelectorAll("[data-orbis]").forEach(function(el){ poe(el,'Orb<span class="orbis-i">&#305;<img class="pena" src="'+penaSrc+'" alt="" width="108" height="201" /></span>s'); el.setAttribute("aria-label","Orbis"); });
 
-/* Faixas de papel velho: frases curtas correndo devagar */
-var FRASES=["Um homem se faz do que lê.","Toma e lê.","Leia devagar.","Um livro de cada vez.","Quem lê, pensa melhor.","Desligue a tela, abra o livro.","Leia os clássicos.","A leitura forma o caráter."];
-document.querySelectorAll(".papel__trilho").forEach(function(tr){
-  var lista = tr.dataset.ordem==="1" ? FRASES.slice(4).concat(FRASES.slice(0,4)) : FRASES;
-  var um = lista.map(function(f){ return '<span class="papel__frase">'+esc(f)+'</span><img class="papel__pena" src="'+penaSrc+'" alt="" />'; }).join("");
-  tr.innerHTML = um+um+um+um;
-});
+/* Estante de madeira: deriva lenta e acompanha um pouco a rolagem */
+(function(){
+  var caixa=$("estante-viva"), trilho=$("estante-trilho"); if(!caixa) return;
+  var volta=0, x=0, vel=0, antes=0, y0=window.scrollY, visivel=true;
+  function mede(){ volta=trilho.querySelector("img").offsetWidth; }
+  if("IntersectionObserver" in window) new IntersectionObserver(function(e){ visivel=e[0].isIntersecting; },{rootMargin:"80px"}).observe(caixa);
+  function anda(t){
+    var dt=Math.min(.05,(t-antes)/1000||0), y=window.scrollY; antes=t;
+    vel+=((y-y0)*.9-vel)*.12; y0=y;
+    if(visivel && volta){
+      x=(((x+9*dt+vel*.16)%volta)+volta)%volta;
+      trilho.style.transform="translate3d("+(-x).toFixed(2)+"px,0,0)";
+    }
+    requestAnimationFrame(anda);
+  }
+  mede(); window.addEventListener("resize",mede); requestAnimationFrame(anda);
+})();
 var tplNome = $("tpl-nome");
 $("veu-nome").appendChild(tplNome.content.cloneNode(true));
 $("nome-rodape").appendChild(tplNome.content.cloneNode(true));
@@ -51,7 +81,7 @@ function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
 function origemTraco(){
   var pena = vNome.querySelector(".pena"); if(!pena) return;
   var r = pena.getBoundingClientRect(), pal = veu.getBoundingClientRect();
-  traco.style.transformOrigin = ((r.left + r.width*.36 - pal.left)/pal.width*100) + "% 50%";
+  traco.style.transformOrigin = ((r.left + r.width*.289 - pal.left)/pal.width*100) + "% 50%";
 }
 var vh = window.innerHeight;
 function quadro(){
@@ -143,9 +173,9 @@ var lista=$("lista-estantes");
 ESTANTES.forEach(function(e,i){
   var slot=document.createElement("div"); slot.className="estante-slot"; slot.dataset.vel=String([0.06,0.12,0.09,0.15][i]);
   var bt=document.createElement("button"); bt.type="button"; bt.className="estante-card"; bt.style.setProperty("--d",(-i*1.4)+"s");
-  bt.innerHTML='<span class="estante-card__topo"><span class="estante-card__num">'+romanos[i]+'</span><span class="estante-card__qtd">'+porEstante[e.id].length+' livros</span></span>'+
+  poe(bt,'<span class="estante-card__topo"><span class="estante-card__num">'+romanos[i]+'</span><span class="estante-card__qtd">'+porEstante[e.id].length+' livros</span></span>'+
     '<h3>'+esc(e.nome)+'</h3><ul>'+e.subs.map(function(s){return "<li>"+esc(s)+"</li>";}).join("")+'</ul>'+
-    '<span class="estante-card__entrar">Entrar na estante <svg aria-hidden="true"><use href="#direita"/></svg></span>';
+    '<span class="estante-card__entrar">Entrar na estante <svg aria-hidden="true"><use href="#direita"/></svg></span>');
   bt.addEventListener("click",function(){ abrir(e.id,""); });
   slot.appendChild(bt); lista.appendChild(slot);
 });
@@ -158,15 +188,15 @@ function capaHtml(b){
   var tipo='<div class="capa-texto"><p class="ct-t">'+esc(b.t)+'</p><p class="ct-a">'+esc(b.a)+'</p></div>';
   if(b.nc) return tipo;
   var src="assets/livro-"+(b.n<10?"0":"")+b.n+".jpg";
-  return '<img src="'+src+'" alt="Capa de '+esc(b.t)+', de '+esc(b.a)+'" loading="lazy" decoding="async" data-tipo="'+esc(tipo)+'" />';
+  return '<img src="'+src+'" alt="Capa de '+esc(b.t)+', de '+esc(b.a)+'" loading="lazy" decoding="async" data-n="'+b.n+'" />';
 }
 function botaoHtml(b){
   if(b.o){
     var links=b.o.filter(function(o){return LINK_OK.test(o[1]);}).map(function(o){
-      return '<a href="'+o[1]+'" target="_blank" rel="'+REL+'">'+esc(o[0])+' <svg aria-hidden="true"><use href="#seta"/></svg></a>';}).join("");
+      return '<a href="'+o[1]+'" target="_blank" referrerpolicy="origin" rel="'+REL+'">'+esc(o[0])+' <svg aria-hidden="true"><use href="#seta"/></svg></a>';}).join("");
     return links ? '<div class="edicoes"><p>Ver na Amazon</p><div>'+links+'</div></div>' : "";
   }
-  return LINK_OK.test(b.u) ? '<a class="comprar" href="'+b.u+'" target="_blank" rel="'+REL+'">Ver na Amazon <svg aria-hidden="true"><use href="#seta"/></svg></a>' : "";
+  return LINK_OK.test(b.u) ? '<a class="comprar" href="'+b.u+'" target="_blank" referrerpolicy="origin" rel="'+REL+'">Ver na Amazon <svg aria-hidden="true"><use href="#seta"/></svg></a>' : "";
 }
 function cardHtml(b){
   return '<div class="capa">'+(b.k?'<span class="selo">Só em Kindle</span>':'')+capaHtml(b)+'</div>'+
@@ -175,7 +205,10 @@ function cardHtml(b){
     '<p class="frase">'+frase(b.p)+'</p><div class="espaco"></div>'+botaoHtml(b)+'</div>';
 }
 grade.addEventListener("error",function(ev){
-  var t=ev.target; if(t.tagName==="IMG"&&t.dataset.tipo){ var w=document.createElement("div"); w.innerHTML=t.dataset.tipo; t.replaceWith(w.firstChild); }
+  var t=ev.target; if(t.tagName!=="IMG"||!t.dataset.n) return;
+  var b=LIVROS.filter(function(x){return String(x.n)===t.dataset.n;})[0]; if(!b) return;
+  var d=document.createElement("div"), p1=document.createElement("p"), p2=document.createElement("p");
+  d.className="capa-texto"; p1.className="ct-t"; p2.className="ct-a"; p1.textContent=b.t; p2.textContent=b.a; d.append(p1,p2); t.replaceWith(d);
 },true);
 
 var obs = ("IntersectionObserver" in window && !reduz) ? new IntersectionObserver(function(es){
@@ -193,30 +226,30 @@ function ordenar(arr,id){
 function desenhaGrade(){
   var e=ESTANTES.filter(function(x){return x.id===estado.id;})[0];
   var base = e ? porEstante[e.id] : LIVROS;
-  var q=norm(estado.q.trim());
+  var q=norm(estado.q.trim().slice(0,80));
   var lista=ordenar(base, e?e.id:"").filter(function(b){
     return (estado.sub==="Todos"||b.s===estado.sub) && (!q||b.hay.indexOf(q)!==-1);
   });
   var frag=document.createDocumentFragment();
   lista.forEach(function(b,i){
-    var art=document.createElement("article"); art.className="card"; art.style.setProperty("--d",(-((i*1.7)%6.5)).toFixed(2)+"s"); art.innerHTML=cardHtml(b); frag.appendChild(art);
+    var art=document.createElement("article"); art.className="card"; art.style.setProperty("--d",(-((i*1.7)%6.5)).toFixed(2)+"s"); poe(art,cardHtml(b)); trava(art); frag.appendChild(art);
     if(obs) obs.observe(art);
   });
-  grade.innerHTML=""; grade.appendChild(frag);
+  grade.replaceChildren(); grade.appendChild(frag);
   vazio.classList.toggle("on",lista.length===0);
   limpar.classList.toggle("on",estado.q.length>0);
   var total=base.length;
-  resultado.innerHTML = lista.length===0 ? "Nenhum livro corresponde à busca." :
+  poe(resultado, lista.length===0 ? "Nenhum livro corresponde à busca." :
     lista.length===total ? "Mostrando <strong>"+total+" livros</strong>"+(e?" desta estante.":" de todas as estantes.") :
-    "Mostrando <strong>"+lista.length+"</strong> de "+total+" livros.";
+    "Mostrando <strong>"+lista.length+"</strong> de "+total+" livros.");
 }
 function desenhaChips(){
   var e=ESTANTES.filter(function(x){return x.id===estado.id;})[0];
-  chips.innerHTML=""; chips.hidden=!e; if(!e) return;
+  chips.replaceChildren(); chips.hidden=!e; if(!e) return;
   ["Todos"].concat(e.subs).forEach(function(s){
     var n = s==="Todos" ? porEstante[e.id].length : porEstante[e.id].filter(function(b){return b.s===s;}).length;
     var c=document.createElement("button"); c.type="button"; c.className="chip"; c.setAttribute("aria-pressed", s===estado.sub?"true":"false");
-    c.innerHTML=esc(s)+'<span class="n">'+n+'</span>';
+    poe(c,esc(s)+'<span class="n">'+n+'</span>');
     c.addEventListener("click",function(){ estado.sub=s; chips.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed",x===c?"true":"false");}); desenhaGrade(); });
     chips.appendChild(c);
   });
